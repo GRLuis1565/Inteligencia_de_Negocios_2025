@@ -1,0 +1,16 @@
+IdProducto,NombreProducto,Categoria,Precio
+1,Producto_1,Ropa,1039.3
+2,Producto_2,Juguetes,1591.36
+3,Producto_3,Ropa,1522.62
+4,Producto_4,Juguetes,913.97
+5,Producto_5,Juguetes,970.7
+6,Producto_6,Alimentos,1168.94
+7,Producto_7,Juguetes,851.8
+8,Producto_8,Alimentos,1990.18
+9,Producto_9,Hogar,1064.22
+10,Producto_10,Ropa,959.15
+11,Producto_11,Electrónica,797.48
+12,Producto_12,Hogar,233.72
+13,Producto_13,Electrónica,895.98
+14,Producto_14,Alimentos,561.15
+15,Producto_15,Electrónica,1948.12
