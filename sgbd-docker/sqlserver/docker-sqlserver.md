@@ -10,7 +10,7 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=pasword1565" `
 
 ## Comando para ejeuctar en linux 
 ```
- docker run -e "ACCEPT_EULA=Y" -e  "MSSQL_SA_PASSWORD=<Luiscetis91>" \ 
+ docker run -e "ACCEPT_EULA=Y" -e  "MSSQL_SA_PASSWORD=admin123" \ 
  -p 1422:1423 -- sqlserverBI \ 
  -v sqlserver-volume: /var/opt/mssql \
  -d mcr.microsoft.com/mssql/server:2025-latest

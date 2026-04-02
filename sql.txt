@@ -1,0 +1,15 @@
+SELECT 
+    CAST(o.CustomerID AS CHAR(5)) AS Cliente_Codigo,
+    o.EmployeeID AS Empleado_Codigo,
+    od.ProductID AS Producto_Codigo,
+    o.OrderDate AS Ventas_OrderDate,
+    o.OrderID AS Ventas_NOrden,
+    CAST((od.UnitPrice * od.Quantity * (1 - od.Discount)) AS DECIMAL(15,2)) AS Ventas_Monto,
+    CAST(od.Quantity AS INT) AS Ventas_Unidades,
+    CAST(od.UnitPrice AS DECIMAL(15,2)) AS Ventas_PUnitario,
+    CAST((od.UnitPrice * od.Quantity * od.Discount) AS DECIMAL(15,2)) AS Ventas_Descuento
+FROM [Load_Northwing].[dbo].[Orders] o
+INNER JOIN [Load_Northwing].[dbo].[Order Details] od ON o.OrderID = od.OrderID
+INNER JOIN [Load_Northwing].[dbo].[Customers] c ON o.CustomerID = c.CustomerID
+INNER JOIN [Load_Northwing].[dbo].[Employees] e ON o.EmployeeID = e.EmployeeID
+INNER JOIN [Load_Northwing].[dbo].[Products] p ON od.ProductID = p.ProductID

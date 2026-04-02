@@ -1,0 +1,2549 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/21/2025 4:30:39 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="MSI"
+  DTS:CreatorName="MSI\luisg"
+  DTS:DTSID="{47B0F370-F9C7-4031-B94A-4B8804255954}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="dim_empleado"
+  DTS:PackageType="5"
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{8D106BD1-661A-48AB-8921-FC9A6E7C0708}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{268F5A5D-E630-4CC5-8C38-0B6ED2BE1462}"
+      DTS:ObjectName=".,1422.Datamart_Northwing.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.,1422;User ID=sa;Initial Catalog=Datamart_Northwing;Provider=MSOLEDBSQL.1;Application Name=SSIS-dim_empleado-{268F5A5D-E630-4CC5-8C38-0B6ED2BE1462}.,1422.Datamart_Northwing.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAszyqoKBgeES2xOIdo9Uw7wAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAACV5I2wKktrJg/5hoSRg9tHBZZlAit0YgHrYSLsgiZR6QAAAAAOgAAAAAIAACAAAAB23tvPhpp1qhReC5DTu99JMO0O5KFsuNxoFNFKFuQcAiAAAADSFrk33+zkWrcUkKNiVJPlp5CAhE4/dNgDT2W0K/Mvz0AAAADKJaAbWAjeS8XsBeLReh8HMHkeGX9519jZYp680V8qHgqPrEaWgnXk/X5V2KnTXt8lQgmETEByKjVsZWY7+ZQr</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[.,1422.NORTHWING_METADATA.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}"
+      DTS:ObjectName=".,1422.NORTHWING_METADATA.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.,1422;User ID=sa;Initial Catalog=NORTHWING_METADATA;Provider=MSOLEDBSQL.1;Application Name=SSIS-dim_empleado-{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}.,1422.NORTHWING_METADATA.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAszyqoKBgeES2xOIdo9Uw7wAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAACecU4XxL1mohH6tiWt7ex/V7lHtrgib/xvRltGgZT0pAAAAAAOgAAAAAIAACAAAACO9K8GYIy4w23+1VRBGAHUGTBmYrNIdPh6+fFVWhkb3CAAAAAw42+l0itczSVF6OwGtS9aITt2FUahYHJRiuMiB+amnEAAAABfSo9gkdW62bSNwv6FeooGKstFJFrB+kikr8yoqufRxplTLb3J4ILlw0izhFeWws4CskX4OOROCXzwQ/+13epa</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[.,1422.Stage_Northwing.sa]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{67C465AB-AFC5-45F3-9428-6409292FDECF}"
+      DTS:ObjectName=".,1422.Stage_Northwing.sa">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=.,1422;User ID=sa;Initial Catalog=Stage_Northwing;Provider=MSOLEDBSQL.1;Application Name=SSIS-dim_empleado-{67C465AB-AFC5-45F3-9428-6409292FDECF}.,1422.Stage_Northwing.sa;Auto Translate=False;">
+          <DTS:Password
+            DTS:Name="Password"
+            Sensitive="1"
+            Encrypted="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAszyqoKBgeES2xOIdo9Uw7wAAAAAIAAAARABUAFMAAAAQZgAAAAEAACAAAAAEKGYLjcgHtk9w/1mc1leIh6cjibcj2vQwLfCzqJTBxgAAAAAOgAAAAAIAACAAAADqeQ2A8Cyn42x7yrwUSyUxpK4bZnwhQA8b0okXF4sgRSAAAABQR7Tfk50jHs1kMtmsESFYefe/sSEnqt/cILGDicq3nkAAAABzIR86sVlo6oJ6sRV34azJycAyrxnKzShivIIJD4V+MaV7wcEUi6cDD7XrWtt54gJVTfLUk69lPkshDBKqf2K8</DTS:Password>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{48E65C85-F047-493E-8197-C99132428D20}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ETLCantidadRegistrosModificados">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{978CE316-C426-4CF9-B46D-2F2F187F3DF8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ETLCantidadRegistrosNuevos">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BD08B326-C77C-4385-A391-A10191F502F1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="ETLExecution">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DF DIM EMPLEADO"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tarea Flujo de datos"
+      DTS:DTSID="{E5E1C3FD-A0EE-41C5-8CF4-CD221A2656AE}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DF DIM EMPLEADO"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="Comando de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;2"
+              description="Ejecuta una instrucción SQL para cada fila de un flujo de datos. Por ejemplo, se usa para llamar al procedimiento almacenado de configuración de nuevo empleado para cada fila de la tabla de nuevos empleados. Nota: la ejecución de una instrucción SQL para cada fila de un flujo de datos de gran tamaño puede tardar mucho tiempo."
+              name="Actualisar registros en el Datamart"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [Datamart_Northwing].[dbo].[dim_employee]
+SET [Datamart_Northwing].[dbo].[Dim_Employee].full_name = S.Empleado_NombreCompleto,
+	[Datamart_Northwing].[dbo].[Dim_Employee].region = S.Empleado_Region,
+	[Datamart_Northwing].[dbo].[Dim_Employee].city = S.Empleado_Ciudad,
+	[Datamart_Northwing].[dbo].[Dim_Employee].country = S.Empleado_Pais
+FROM [Datamart_Northwing].[dbo].[dim_employee]
+JOIN
+	[Stage_Northwing].[dbo].[Stage_Empleado] AS S
+	ON [Datamart_Northwing].[dbo].[dim_employee].employee_key = S.Empleado_Codigo
+WHERE [Datamart_Northwing].[dbo].[dim_employee].employeeid_nk = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB]"
+                  errorOrTruncationOperation="Ejecución de comando"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de comando de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB].Columns[employeeid_nk]"
+                      cachedDataType="i4"
+                      cachedName="employeeid_nk"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_0]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de comando de OLE DB]"
+                  exclusionGroup="1"
+                  name="Salida de comando de OLE DB"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de error de comando de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de comando de OLE DB"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de error de comando de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de error de comando de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de error de comando de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Outputs[Salida de error de comando de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Cantidad registros modificados"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Recuento de filas;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Cuenta las filas a medida que pasan por un flujo de datos. Por ejemplo, se usa el número de filas procesadas para determinar si deben o no realizarse operaciones de limpieza o actualizar el texto de un mensaje de correo electrónico para comunicar el estado de procesamiento."
+              name="Cantidad registros modificados">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el recuento de filas."
+                  name="VariableName">User::ETLCantidadRegistrosModificados</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Cantidad registros modificados.Inputs[Entrada de Recuento de filas 1]"
+                  hasSideEffects="true"
+                  name="Entrada de Recuento de filas 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Cantidad registros modificados.Outputs[Salida de Recuento de filas 1]"
+                  name="Salida de Recuento de filas 1"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Cantidad registros modificados.Inputs[Entrada de Recuento de filas 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Cantidad registros nuevos"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Recuento de filas;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Cuenta las filas a medida que pasan por un flujo de datos. Por ejemplo, se usa el número de filas procesadas para determinar si deben o no realizarse operaciones de limpieza o actualizar el texto de un mensaje de correo electrónico para comunicar el estado de procesamiento."
+              name="Cantidad registros nuevos">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el recuento de filas."
+                  name="VariableName">User::ETLCantidadRegistrosNuevos</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Cantidad registros nuevos.Inputs[Entrada de Recuento de filas 1]"
+                  hasSideEffects="true"
+                  name="Entrada de Recuento de filas 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Cantidad registros nuevos.Outputs[Salida de Recuento de filas 1]"
+                  name="Salida de Recuento de filas 1"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Cantidad registros nuevos.Inputs[Entrada de Recuento de filas 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Combinación de mezcla"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Combinación de mezcla;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Combina dos flujos de datos ordenados en uno solo mediante la combinación FULL, LEFT o INNER. Se recomienda esta transformación cuando se pueden ordenar los flujos de datos en sus orígenes."
+              name="Combinación de mezcla"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el tipo de combinación que se debe realizar."
+                  name="JoinType"
+                  typeConverter="JoinType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el número de columnas de la clave de ordenación."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores NULL se tratan como valores iguales."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indica la cantidad máxima solicitada de búferes por entrada antes del bloqueo."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla]"
+                  hasSideEffects="true"
+                  name="Entrada izquierda de combinación de mezcla">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Codigo]"
+                      cachedDataType="i4"
+                      cachedName="Empleado_Codigo"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Codigo]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_NombreCompleto]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="Empleado_NombreCompleto"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_NombreCompleto]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Region"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Region]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Cuidad]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Cuidad"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Cuidad]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Pais"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Pais]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla]"
+                  hasSideEffects="true"
+                  name="Entrada derecha de combinación de mezcla">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[employeeid_nk]"
+                      cachedDataType="i4"
+                      cachedName="employeeid_nk"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employeeid_nk]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[employee_key]"
+                      cachedDataType="i4"
+                      cachedName="employee_key"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employee_key]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[full_name]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="full_name"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[full_name]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="region"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[region]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="city"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[city]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="country"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[country]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla]"
+                  isSorted="true"
+                  name="Salida de combinación de mezcla">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Codigo]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Codigo]"
+                      name="Empleado_Codigo"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Codigo]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_NombreCompleto]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_NombreCompleto]"
+                      name="Empleado_NombreCompleto">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_NombreCompleto]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Region]"
+                      name="Empleado_Region">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Region]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Cuidad]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Cuidad]"
+                      name="Empleado_Cuidad">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Cuidad]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Pais]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Pais]"
+                      name="Empleado_Pais">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla].Columns[Empleado_Pais]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employee_key]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employee_key]"
+                      name="employee_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[employee_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]"
+                      name="employeeid_nk">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[employeeid_nk]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[full_name]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[full_name]"
+                      name="full_name">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[full_name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[region]"
+                      name="region">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[region]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[city]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[city]"
+                      name="city">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[city]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[country]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[country]"
+                      name="country">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="La columna de entrada asociada a esta columna de salida"
+                          name="InputColumnID">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla].Columns[country]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Datamart_Employee"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Datamart_Employee"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[dim_employee]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DF DIM EMPLEADO\Datamart_Employee.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employee_key]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[employee_key]"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employee_key]"
+                      name="employee_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employeeid_nk]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[employeeid_nk]"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employeeid_nk]"
+                      name="employeeid_nk"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[full_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[full_name]"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[full_name]"
+                      name="full_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[region]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[region]"
+                      name="region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[city]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[country]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[country]"
+                      name="country"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[employee_key]"
+                      dataType="i4"
+                      name="employee_key" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[employeeid_nk]"
+                      dataType="i4"
+                      name="employeeid_nk" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[full_name]"
+                      dataType="wstr"
+                      length="61"
+                      name="full_name" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[region]"
+                      dataType="wstr"
+                      length="15"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="15"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="15"
+                      name="country" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[employee_key]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[employee_key]"
+                      name="employee_key" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[employeeid_nk]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[employeeid_nk]"
+                      name="employeeid_nk" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[full_name]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[full_name]"
+                      name="full_name" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[region]"
+                      name="region" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[city]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[city]"
+                      name="city" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[country]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[country]"
+                      name="country" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Destino Datamart Employee"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destino de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;4"
+              description="Destino de OLE DB"
+              name="Destino Datamart Employee"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset">[dbo].[dim_employee]</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si los valores proporcionados para columnas de identidad se van a copiar al destino. Si es False, los valores de las columnas de identidad se generan automáticamente en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si las columnas que contienen NULL tendrán NULL insertado en el destino. Si es False, las columnas que contienen NULL tendrán sus valores predeterminados insertados en el destino. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica opciones para usar con la carga rápida. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica cuándo se emiten confirmaciones durante la inserción de datos. El valor 0 especifica que se emitirá una confirmación al final de la inserción de datos. Solo se aplica si está activada la carga rápida."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[.,1422.Datamart_Northwing.sa]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB]"
+                  errorOrTruncationOperation="Insertar"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de destino de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].Columns[Empleado_Codigo]"
+                      cachedDataType="i4"
+                      cachedName="Empleado_Codigo"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[employeeid_nk]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Codigo]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].Columns[Empleado_NombreCompleto]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="Empleado_NombreCompleto"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[full_name]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_NombreCompleto]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].Columns[Empleado_Region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Region"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[region]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Region]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].Columns[Empleado_Cuidad]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Cuidad"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[city]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Cuidad]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].Columns[Empleado_Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Pais"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[country]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Pais]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[employee_key]"
+                      dataType="i4"
+                      name="employee_key" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[employeeid_nk]"
+                      dataType="i4"
+                      name="employeeid_nk" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[full_name]"
+                      dataType="wstr"
+                      length="61"
+                      name="full_name" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[region]"
+                      dataType="wstr"
+                      length="15"
+                      name="region" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="15"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="15"
+                      name="country" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Outputs[Salida de error de destino de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de destino de OLE DB"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Outputs[Salida de error de destino de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Outputs[Salida de error de destino de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\División condicional"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="División condicional;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;0"
+              description="Enruta filas de datos a diferentes salidas según el contenido de los datos. Se usan condiciones (expresiones de SSIS) para especificar las filas que se van a enrutar. Por ejemplo, se usa para separar los registros que deben limpiarse de los registros listos para ser cargados o para enrutar solamente un subconjunto de registros."
+              name="División condicional"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]"
+                  description="Entrada en la transformación División condicional"
+                  name="Entrada de división condicional">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional].Columns[Empleado_Codigo]"
+                      cachedDataType="i4"
+                      cachedName="Empleado_Codigo"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Codigo]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional].Columns[employeeid_nk]"
+                      cachedDataType="i4"
+                      cachedName="employeeid_nk"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Empleados_nuevos]"
+                  description="Salida 1 de la transformación División condicional"
+                  errorOrTruncationOperation="Cálculo"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Empleados_nuevos"
+                  synchronousInputId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la expresión. Esta versión de expresión usa identificadores de linaje en lugar de nombres de columna."
+                      name="Expression">[ISNULL](#{Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la versión descriptiva de la expresión. Esta versión de expresión usa nombres de columna."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(employeeid_nk)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la posición de la condición en la lista de condiciones que evalúa la transformación. El orden de evaluación es del menor al mayor valor."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Empleados_modificados]"
+                  description="Salida 2 de la transformación División condicional"
+                  errorOrTruncationOperation="Cálculo"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Empleados_modificados"
+                  synchronousInputId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la expresión. Esta versión de expresión usa identificadores de linaje en lugar de nombres de columna."
+                      name="Expression">#{Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[Empleado_Codigo]} != #{Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employeeid_nk]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Especifica la versión descriptiva de la expresión. Esta versión de expresión usa nombres de columna."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Empleado_Codigo != employeeid_nk</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Especifica la posición de la condición en la lista de condiciones que evalúa la transformación. El orden de evaluación es del menor al mayor valor."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida predeterminada de división condicional]"
+                  description="Salida predeterminada de la transformación División condicional"
+                  exclusionGroup="1"
+                  name="Salida predeterminada de división condicional"
+                  synchronousInputId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida de error de división condicional]"
+                  description="Salida de error de la transformación División condicional"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de división condicional"
+                  synchronousInputId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\División condicional.Outputs[Salida de error de división condicional].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="Comando de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;2"
+              description="Ejecuta una instrucción SQL para cada fila de un flujo de datos. Por ejemplo, se usa para llamar al procedimiento almacenado de configuración de nuevo empleado para cada fila de la tabla de nuevos empleados. Nota: la ejecución de una instrucción SQL para cada fila de un flujo de datos de gran tamaño puede tardar mucho tiempo."
+              name="Insertar Registros DIM Empleao MOD"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">INSERT INTO [Stage_Northwing].[dbo].[Dim_Empleado_Mod]
+([Empleado_Codigo], [Empleado_NombreCompleto], [Empleado_Ciudad], [Empleado_Region], [Empleado_Pais], [ETLLoad])
+VALUES
+(?, ?, ?, ?, ?, GETDATE())</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.,1422.Stage_Northwing.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[.,1422.Stage_Northwing.sa]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB]"
+                  errorOrTruncationOperation="Ejecución de comando"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrada de comando de OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].Columns[employee_key]"
+                      cachedDataType="i4"
+                      cachedName="employee_key"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_0]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[employee_key]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].Columns[full_name]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="full_name"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[full_name]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[city]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].Columns[region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="region"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_3]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[region]" />
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="country"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
+                      lineageId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla].Columns[country]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
+                      dataType="wstr"
+                      length="70"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
+                      dataType="wstr"
+                      length="50"
+                      name="Param_2">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_3]"
+                      dataType="wstr"
+                      length="50"
+                      name="Param_3">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
+                      dataType="wstr"
+                      length="50"
+                      name="Param_4">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de comando de OLE DB]"
+                  exclusionGroup="1"
+                  name="Salida de comando de OLE DB"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de error de comando de OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Salida de error de comando de OLE DB"
+                  synchronousInputId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de error de comando de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de error de comando de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de error de comando de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de error de comando de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordenar;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Ordena los datos de entrada de manera ascendente o descendente cuando no es posible ordenarlos en su origen. Por ejemplo, se ordenan los datos de ventas por 'id. de cliente' antes de que se escriban en un archivo plano y se entreguen a otro departamento. Nota: no se recomienda realizar esta transformación para grandes flujos de datos."
+              name="Ordenar Dim Employee"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si la transformación Ordenar quita filas con valores de ordenación duplicados."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el número máximo de subprocesos que se deben usar para la ordenación."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación]"
+                  name="Entrada de ordenación">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[employee_key]"
+                      cachedDataType="i4"
+                      cachedName="employee_key"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employee_key]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[employeeid_nk]"
+                      cachedDataType="i4"
+                      cachedName="employeeid_nk"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employeeid_nk]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[full_name]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="full_name"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[full_name]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="region"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[region]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="city"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[city]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="country"
+                      lineageId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[country]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación]"
+                  isSorted="true"
+                  name="Salida de ordenación">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employee_key]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employee_key]"
+                      name="employee_key">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employee_key]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employeeid_nk]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[employeeid_nk]"
+                      name="employeeid_nk"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[employeeid_nk]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[full_name]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[full_name]"
+                      name="full_name">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[full_name]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[region]"
+                      name="region">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[region]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[city]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[city]"
+                      name="city">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[city]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[country]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación].Columns[country]"
+                      name="country">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB].Columns[country]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Ordenar;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;1"
+              description="Ordena los datos de entrada de manera ascendente o descendente cuando no es posible ordenarlos en su origen. Por ejemplo, se ordenan los datos de ventas por 'id. de cliente' antes de que se escriban en un archivo plano y se entreguen a otro departamento. Nota: no se recomienda realizar esta transformación para grandes flujos de datos."
+              name="Ordenar Stage Empleado"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indica si la transformación Ordenar quita filas con valores de ordenación duplicados."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el número máximo de subprocesos que se deben usar para la ordenación."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación]"
+                  name="Entrada de ordenación">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación].Columns[Empleado_Codigo]"
+                      cachedDataType="i4"
+                      cachedName="Empleado_Codigo"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Codigo]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación].Columns[Empleado_NombreCompleto]"
+                      cachedDataType="wstr"
+                      cachedLength="61"
+                      cachedName="Empleado_NombreCompleto"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_NombreCompleto]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación].Columns[Empleado_Region]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Region"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Region]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación].Columns[Empleado_Cuidad]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Cuidad"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Cuidad]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación].Columns[Empleado_Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="Empleado_Pais"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Pais]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica las opciones de comparación para datos de caracteres."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Especifica el criterio de ordenación de la columna."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación]"
+                  isSorted="true"
+                  name="Salida de ordenación">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Codigo]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Codigo]"
+                      name="Empleado_Codigo"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Codigo]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_NombreCompleto]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_NombreCompleto]"
+                      name="Empleado_NombreCompleto">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_NombreCompleto]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Region]"
+                      name="Empleado_Region">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Region]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Cuidad]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Cuidad]"
+                      name="Empleado_Cuidad">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Cuidad]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Pais]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación].Columns[Empleado_Pais]"
+                      name="Empleado_Pais">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Especifica el identificador de linaje de la columna de entrada que está asociada a esta columna de salida."
+                          name="SortColumnId">#{Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Pais]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DF DIM EMPLEADO\Stage_Empleado"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Origen de OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Todos los derechos reservados; http://www.microsoft.com/sql/support;7"
+              description="Origen de OLE DB"
+              name="Stage_Empleado"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Número de segundos antes de que se agote el tiempo de espera de un comando. Un valor de 0 indica un tiempo de espera infinito."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Comando SQL para ejecutar."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select se.Empleado_Codigo,
+CAST(Empleado_NombreCompleto AS NVARCHAR(61)) AS Empleado_NombreCompleto,
+CAST(se.Empleado_Region AS NVARCHAR(15)) AS Empleado_Region, 
+CAST(se.Empleado_Ciudad AS nvarchar(15)) AS Empleado_Cuidad,
+CAST(se.Empleado_Pais AS nvarchar(15)) AS Empleado_Pais
+FROM[Stage_Northwing].[dbo].[Stage_Empleado] AS se;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable que contiene el comando SQL para ejecutar."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Fuerza el uso del valor de la propiedad DefaultCodePage al describir datos de caracteres."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Especifica el modo utilizado para obtener acceso a la base de datos."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Asignaciones entre los parámetros del comando SQL y las variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DF DIM EMPLEADO\Stage_Empleado.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[.,1422.Stage_Northwing.sa]"
+                  connectionManagerRefId="Package.ConnectionManagers[.,1422.Stage_Northwing.sa]"
+                  description="La conexión de tiempo de ejecución OLE DB usada para obtener acceso a la base de datos."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB]"
+                  name="Salida de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Codigo]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Codigo]"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Codigo]"
+                      name="Empleado_Codigo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_NombreCompleto]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_NombreCompleto]"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_NombreCompleto]"
+                      name="Empleado_NombreCompleto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Region]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Region]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Region]"
+                      name="Empleado_Region"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Cuidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Cuidad]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Cuidad]"
+                      name="Empleado_Cuidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Pais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversión"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Pais]"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].Columns[Empleado_Pais]"
+                      name="Empleado_Pais"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Codigo]"
+                      dataType="i4"
+                      name="Empleado_Codigo" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_NombreCompleto]"
+                      dataType="wstr"
+                      length="61"
+                      name="Empleado_NombreCompleto" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Region]"
+                      dataType="wstr"
+                      length="15"
+                      name="Empleado_Region" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Cuidad]"
+                      dataType="wstr"
+                      length="15"
+                      name="Empleado_Cuidad" />
+                    <externalMetadataColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB].ExternalColumns[Empleado_Pais]"
+                      dataType="wstr"
+                      length="15"
+                      name="Empleado_Pais" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB]"
+                  isErrorOut="true"
+                  name="Salida de error de origen de OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Codigo]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Codigo]"
+                      name="Empleado_Codigo" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_NombreCompleto]"
+                      dataType="wstr"
+                      length="61"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_NombreCompleto]"
+                      name="Empleado_NombreCompleto" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Region]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Region]"
+                      name="Empleado_Region" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Cuidad]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Cuidad]"
+                      name="Empleado_Cuidad" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Pais]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[Empleado_Pais]"
+                      name="Empleado_Pais" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de error de origen de OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Empleados_modificados]"
+              endId="Package\DF DIM EMPLEADO\Cantidad registros modificados.Inputs[Entrada de Recuento de filas 1]"
+              name="Empleados_modificados"
+              startId="Package\DF DIM EMPLEADO\División condicional.Outputs[Empleados_modificados]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Empleados_nuevos]"
+              endId="Package\DF DIM EMPLEADO\Cantidad registros nuevos.Inputs[Entrada de Recuento de filas 1]"
+              name="Empleados_nuevos"
+              startId="Package\DF DIM EMPLEADO\División condicional.Outputs[Empleados_nuevos]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de comando de OLE DB]"
+              endId="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart.Inputs[Entrada de comando de OLE DB]"
+              name="Salida de comando de OLE DB"
+              startId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Outputs[Salida de comando de OLE DB]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de combinación de mezcla]"
+              endId="Package\DF DIM EMPLEADO\División condicional.Inputs[Entrada de división condicional]"
+              name="Salida de combinación de mezcla"
+              startId="Package\DF DIM EMPLEADO\Combinación de mezcla.Outputs[Salida de combinación de mezcla]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de ordenación]"
+              endId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada izquierda de combinación de mezcla]"
+              name="Salida de ordenación"
+              startId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Outputs[Salida de ordenación]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de ordenación1]"
+              endId="Package\DF DIM EMPLEADO\Combinación de mezcla.Inputs[Entrada derecha de combinación de mezcla]"
+              name="Salida de ordenación"
+              startId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Outputs[Salida de ordenación]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de origen de OLE DB]"
+              endId="Package\DF DIM EMPLEADO\Ordenar Stage Empleado.Inputs[Entrada de ordenación]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DF DIM EMPLEADO\Stage_Empleado.Outputs[Salida de origen de OLE DB]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de origen de OLE DB1]"
+              endId="Package\DF DIM EMPLEADO\Ordenar Dim Employee.Inputs[Entrada de ordenación]"
+              name="Salida de origen de OLE DB"
+              startId="Package\DF DIM EMPLEADO\Datamart_Employee.Outputs[Salida de origen de OLE DB]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de Recuento de filas 1]"
+              endId="Package\DF DIM EMPLEADO\Destino Datamart Employee.Inputs[Entrada de destino de OLE DB]"
+              name="Salida de Recuento de filas 1"
+              startId="Package\DF DIM EMPLEADO\Cantidad registros nuevos.Outputs[Salida de Recuento de filas 1]" />
+            <path
+              refId="Package\DF DIM EMPLEADO.Paths[Salida de Recuento de filas 11]"
+              endId="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD.Inputs[Entrada de comando de OLE DB]"
+              name="Salida de Recuento de filas 1"
+              startId="Package\DF DIM EMPLEADO\Cantidad registros modificados.Outputs[Salida de Recuento de filas 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Insertar cantidad registros nuevos y modificados"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{CC3E3C2E-C11B-42D1-93E6-E0120FF36B48}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insertar cantidad registros nuevos y modificados"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}"
+          SQLTask:SqlStatementSource="UPDATE ETLExecution&#xA;SET [ETLCountNewRegister] = ?,&#xA;    [ETLCountModifiedRegister] = ?&#xA;WHERE ID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ETLCantidadRegistrosNuevos"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::ETLCantidadRegistrosModificados"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::ETLExecution"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Insertar cantidad total"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{C352ED14-B55A-4303-ABC8-A818B8DEE397}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insertar cantidad total"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}"
+          SQLTask:SqlStatementSource="UPDATE ETLExecution&#xA;SET [ETLCountRowus]=([ETLCountNewRegister]+[ETLCountModifiedRegister])&#xA;WHERE ID = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::ETLExecution"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Insertar registro en el metadata"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{F7CE94BB-BB99-4050-BDA9-8CEA9C755511}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Insertar registro en el metadata"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}"
+          SQLTask:SqlStatementSource="INSERT INTO ETLExecution(UserName, MachineName, PackageName, ETLLoad) VALUES(?,?,?,GETDATE())" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::UserName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="System::MachineName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Obtener ID"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{2A1F6F25-697D-4644-82FC-2B107749CB13}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Obtener ID"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1F629B69-E2B2-4AEE-A7C4-F63F3EBE97F9}"
+          SQLTask:SqlStatementSource="SELECT TOP(1) ID FROM ETLExecution&#xA;WHERE PackageName = ?&#xA;ORDER BY ID DESC"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::ETLExecution" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{1FFF117C-D9B3-4BF2-91F7-7DECEC7E4DD3}"
+      DTS:From="Package\Insertar registro en el metadata"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Obtener ID" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0FBE6B0E-96F3-4466-A536-D6B33E9E0A3D}"
+      DTS:From="Package\Obtener ID"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\DF DIM EMPLEADO" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{23445C0C-4D84-4B04-B23D-65F72B5540BD}"
+      DTS:From="Package\DF DIM EMPLEADO"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 2"
+      DTS:To="Package\Insertar cantidad registros nuevos y modificados" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{D53DAB2E-5B2A-4C15-8107-0B46E23D3EE3}"
+      DTS:From="Package\Insertar cantidad registros nuevos y modificados"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 3"
+      DTS:To="Package\Insertar cantidad total" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\DF DIM EMPLEADO"
+          TopLeft="436.666642808253,190.666665340795" />
+        <NodeLayout
+          Size="300.8,41.6"
+          Id="Package\Insertar cantidad registros nuevos y modificados"
+          TopLeft="354.166647315854,267.666664816472" />
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Insertar cantidad total"
+          TopLeft="204.166655511492,360.46666438255" />
+        <NodeLayout
+          Size="222.4,41.6"
+          Id="Package\Insertar registro en el metadata"
+          TopLeft="412.499977461995,8.66666660639974" />
+        <NodeLayout
+          Size="128.8,41.6"
+          Id="Package\Obtener ID"
+          TopLeft="465.833307881323,92.7333326884773" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="526.966642671659,50.2666666063997">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.4666660820775"
+              Start="0,0"
+              End="0,34.9666660820775">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9666660820775" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="527.049975344788,134.333332688477">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.3333326523177"
+              Start="0,0"
+              End="0,48.8333326523177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,48.8333326523177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 2]"
+          TopLeft="523.866642808253,232.266665340795">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.299995492399,35.399999475677"
+              Start="0,0"
+              End="-19.299995492399,27.899999475677">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.6999997378385" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.6999997378385"
+                    Point2="0,17.6999997378385"
+                    Point3="-4,17.6999997378385" />
+                  <mssgle:LineSegment
+                    End="-15.299995492399,17.6999997378385" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.299995492399,17.6999997378385"
+                    Point2="-19.299995492399,17.6999997378385"
+                    Point3="-19.299995492399,21.6999997378385" />
+                  <mssgle:LineSegment
+                    End="-19.299995492399,27.899999475677" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 3]"
+          TopLeft="504.566647315854,309.266664816472">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-211.199991804362,51.199999566078"
+              Start="0,0"
+              End="-211.199991804362,43.699999566078">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.599999783039" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.599999783039"
+                    Point2="0,25.599999783039"
+                    Point3="-4,25.599999783039" />
+                  <mssgle:LineSegment
+                    End="-207.199991804362,25.599999783039" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-207.199991804362,25.599999783039"
+                    Point2="-211.199991804362,25.599999783039"
+                    Point3="-211.199991804362,29.599999783039" />
+                  <mssgle:LineSegment
+                    End="-211.199991804362,43.699999566078" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DF DIM EMPLEADO">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\DF DIM EMPLEADO\Cantidad registros modificados"
+          TopLeft="531.666637617682,406.199998716315" />
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\DF DIM EMPLEADO\Ordenar Dim Employee"
+          TopLeft="521.666638164058,126.799999168317" />
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\DF DIM EMPLEADO\Datamart_Employee"
+          TopLeft="524.999971315266,28.5999998011192" />
+        <NodeLayout
+          Size="208,41.6"
+          Id="Package\DF DIM EMPLEADO\Destino Datamart Employee"
+          TopLeft="152.499991667768,483.866665304634" />
+        <NodeLayout
+          Size="158.4,41.6"
+          Id="Package\DF DIM EMPLEADO\Stage_Empleado"
+          TopLeft="190.83332290666,31.1999997830391" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\DF DIM EMPLEADO\División condicional"
+          TopLeft="355.833313891458,311.466665847037" />
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\DF DIM EMPLEADO\Combinación de mezcla"
+          TopLeft="346.666647725636,223.266665214234" />
+        <NodeLayout
+          Size="196,41.6"
+          Id="Package\DF DIM EMPLEADO\Ordenar Stage Empleado"
+          TopLeft="179.999990165234,126.533332453436" />
+        <NodeLayout
+          Size="252.8,41.6"
+          Id="Package\DF DIM EMPLEADO\Insertar Registros DIM Empleao MOD"
+          TopLeft="516.666638437246,492.466665828956" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\DF DIM EMPLEADO\Actualisar registros en el Datamart"
+          TopLeft="519.166638300652,577.933331929114" />
+        <NodeLayout
+          Size="199.2,41.6"
+          Id="Package\DF DIM EMPLEADO\Cantidad registros nuevos"
+          TopLeft="155.833324818976,400.133331947194" />
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de Recuento de filas 11]"
+          TopLeft="642.566638027464,447.799998716315">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.6666671126418"
+              Start="0,0"
+              End="0,37.1666671126418">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.1666671126418" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de Recuento de filas 1]"
+          TopLeft="255.966658243372,441.733331947194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.1333333574402"
+              Start="0,0"
+              End="0,34.6333333574402">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.6333333574402" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de origen de OLE DB1]"
+          TopLeft="613.533304739662,70.1999998011192">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.5999993671974"
+              Start="0,0"
+              End="0,49.0999993671974">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.0999993671974" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de origen de OLE DB]"
+          TopLeft="274.016656535947,72.7999997830391">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.7333326703973"
+              Start="0,0"
+              End="0,46.2333326703973">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.2333326703973" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de ordenación1]"
+          TopLeft="615.266638164058,168.399999168317">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-143.533323771755,54.8666660459174"
+              Start="0,0"
+              End="-143.533323771755,47.3666660459174">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.644518459119" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.644518459119"
+                    Point2="0,32.644518459119"
+                    Point3="-4,32.644518459119" />
+                  <mssgle:LineSegment
+                    End="-139.533323771755,32.644518459119" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-139.533323771755,32.644518459119"
+                    Point2="-143.533323771755,32.644518459119"
+                    Point3="-143.533323771755,36.644518459119" />
+                  <mssgle:LineSegment
+                    End="-143.533323771755,47.3666660459174" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de ordenación]"
+          TopLeft="277.999990165234,168.133332453436">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="163.466657560402,55.1333327607976"
+              Start="0,0"
+              End="163.466657560402,47.6333327607976">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5666663803988" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5666663803988"
+                    Point2="0,27.5666663803988"
+                    Point3="4,27.5666663803988" />
+                  <mssgle:LineSegment
+                    End="159.466657560402,27.5666663803988" />
+                  <mssgle:CubicBezierSegment
+                    Point1="159.466657560402,27.5666663803988"
+                    Point2="163.466657560402,27.5666663803988"
+                    Point3="163.466657560402,31.5666663803988" />
+                  <mssgle:LineSegment
+                    End="163.466657560402,47.6333327607976" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de combinación de mezcla]"
+          TopLeft="441.049980808547,264.866665214234">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.6000006328027"
+              Start="0,0"
+              End="0,39.1000006328027">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.1000006328027" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Salida de comando de OLE DB]"
+          TopLeft="640.516638368949,534.066665828956">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.8666661001578"
+              Start="0,0"
+              End="0,36.3666661001578">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.3666661001578" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Empleados_nuevos]"
+          TopLeft="440.633313891458,353.066665847037">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-185.199989072482,47.0666661001575"
+              Start="0,0"
+              End="-185.199989072482,39.5666661001575">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.5333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.5333330500788"
+                    Point2="0,23.5333330500788"
+                    Point3="-4,23.5333330500788" />
+                  <mssgle:LineSegment
+                    End="-181.199989072482,23.5333330500788" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-181.199989072482,23.5333330500788"
+                    Point2="-185.199989072482,23.5333330500788"
+                    Point3="-185.199989072482,27.5333330500788" />
+                  <mssgle:LineSegment
+                    End="-185.199989072482,39.5666661001575" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-135.392572661241,28.5333330500788,85.58515625,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DF DIM EMPLEADO.Paths[Empleados_modificados]"
+          TopLeft="467.566647224791,353.066665847037">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="174.499990392891,53.133332869278"
+              Start="0,0"
+              End="174.499990392891,45.633332869278">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.5512770703427" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.5512770703427"
+                    Point2="0,21.5512770703427"
+                    Point3="4,21.5512770703427" />
+                  <mssgle:LineSegment
+                    End="170.499990392891,21.5512770703427" />
+                  <mssgle:CubicBezierSegment
+                    Point1="170.499990392891,21.5512770703427"
+                    Point2="174.499990392891,21.5512770703427"
+                    Point3="174.499990392891,25.5512770703427" />
+                  <mssgle:LineSegment
+                    End="174.499990392891,45.633332869278" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="33.9024170714454,26.5512770703427,106.69515625,11.658203125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DF DIM EMPLEADO\Datamart_Employee">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DF DIM EMPLEADO\Destino Datamart Employee">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DF DIM EMPLEADO\Stage_Empleado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
